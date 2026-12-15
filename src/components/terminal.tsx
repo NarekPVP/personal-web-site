@@ -13,7 +13,7 @@ export type TerminalHandle = { run: (command: string) => void };
 
 type TEntry = { id: number; command: string; output: React.ReactNode };
 
-const COMMANDS = ["whoami", "projects", "experience", "skills", "cv", "contact", "theme", "lang", "accent", "clear"] as const;
+const COMMANDS = ["whoami", "projects", "experience", "skills", "posts", "cv", "contact", "theme", "lang", "accent", "clear"] as const;
 const SUGGESTIONS = ["help", "projects", "experience", "skills", "contact"];
 const INTRO = "whoami";
 const PROMPT = "~ $";
@@ -21,7 +21,7 @@ const PROMPT = "~ $";
 const TermLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
   <a
     href={href}
-    target={href.startsWith("mailto:") ? undefined : "_blank"}
+    target={/^(mailto:|\/posts)/.test(href) ? undefined : "_blank"}
     rel="noopener"
     className="underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-ink"
   >
@@ -97,6 +97,12 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
           <>
             <p className="text-syntax-type">{["C#", ...filterTech].join(", ")}</p>
             <p>{alsoWorksWith}</p>
+          </>
+        );
+      case "posts":
+        return (
+          <>
+            {t("posts")} <TermLink href="/posts">/posts</TermLink>
           </>
         );
       case "cv":

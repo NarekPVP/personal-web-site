@@ -23,7 +23,8 @@ Personal portfolio website for Narek Hovhannisyan (full-stack developer, Yerevan
 | `src/components/ui/` | shadcn/ui components (generated, avoid manual edits) |
 | `src/components/` | Feature components (hero, playground, work, experience, quick-menu, etc.) |
 | `src/config/` | Central config: site info (`site.ts`), locales (`locale.ts`), nav icons (`navigation.tsx`) |
-| `src/data/` | Static content: `projects.ts`, `experience.ts`, `posts.ts` (currently empty) |
+| `src/data/` | Static content: `projects.ts`, `experience.ts` |
+| `content/posts/` | Posts as markdown files, one per post |
 | `src/layouts/` | `header.tsx` (sticky), `footer.tsx` |
 | `src/i18n/` | next-intl wiring: `routing.ts` and `request.ts` |
 | `messages/` | Translation JSON files — `en.json` and `am.json` |

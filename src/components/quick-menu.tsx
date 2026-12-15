@@ -45,6 +45,7 @@ const QuickMenu: React.FC<TQuickMenuProps> = ({ open, onOpenChange }) => {
   const items = [
     { label: t("Header.work"), run: go("/#work") },
     { label: t("Header.experience"), run: go("/#experience") },
+    { label: t("Header.posts"), run: go("/posts") },
     { label: t("Header.contact"), run: go("/#contact") },
     { label: t("Menu.home"), run: go("/#main") },
     { label: t("Common.readCV"), run: visit(siteConfig.CVUrl) },

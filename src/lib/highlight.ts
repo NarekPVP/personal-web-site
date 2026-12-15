@@ -5,7 +5,7 @@ export type Token = { kind: TokenKind; text: string };
 // Keep this a regex literal: built from a template string, the server bundle's
 // minifier mangled the \b escapes and server and client output differed.
 const PATTERN =
-  /(?<comment>\/\/.*)|(?<string>"[^"]*")|(?<keyword>\b(?:public|sealed|class|async|await|return|var|new|export|default|const|import|from|string|satisfies)\b)|(?<type>\b[A-Z]\w*)/g;
+  /(?<comment>\/\/.*)|(?<string>"[^"]*")|(?<keyword>\b(?:public|sealed|class|async|await|return|var|new|export|default|const|import|from|string|satisfies|if)\b)|(?<type>\b[A-Z]\w*)/g;
 
 /** Tokenizer for the short C# and TypeScript snippets shown on the site. */
 export function highlight(line: string): Token[] {

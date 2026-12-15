@@ -43,7 +43,8 @@
       "theme": "light or dark",
       "lang": "en or am",
       "accent": "apricot, pomegranate or sevan",
-      "clear": "clear the screen"
+      "clear": "clear the screen",
+      "posts": "what I write about"
     },
     "whoami": "Narek Hovhannisyan, software engineer at EPAM. Based in Yerevan, Armenia.",
     "cv": "Opening my CV in a new tab. If nothing happens, use this link:",
@@ -51,7 +52,8 @@
     "options": "{name} can be: {values}",
     "hire": "Permission granted. Write to me:",
     "building": "Building...",
-    "ran": "Hello from Yerevan! App shipped."
+    "ran": "Hello from Yerevan! App shipped.",
+    "posts": "Read my posts here:"
   },
   "Work": {
     "title": "Things I've built",
@@ -92,8 +94,23 @@
   },
   "Posts": {
     "title": "Posts",
-    "empty": "Nothing published yet.",
-    "back": "Back to the home page"
+    "lead": "Notes on the tools I use and the things I learn.",
+    "latest": "Latest posts",
+    "all": "All posts",
+    "back": "All posts",
+    "minutes": "{count} min read",
+    "contents": "On this page",
+    "callout": {
+      "note": "Note",
+      "tip": "Tip",
+      "warning": "Watch out"
+    },
+    "otherLanguage": "In Armenian",
+    "vim": {
+      "status": "Small Vim editor. Mode: {mode}. Line {row}: {line}",
+      "hint": "Click the code and type",
+      "reset": "Reset"
+    }
   },
   "Footer": {
     "source": "View this site's source code"

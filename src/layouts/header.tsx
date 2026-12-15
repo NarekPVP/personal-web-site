@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import QuickMenu from "@/components/quick-menu";
-import { posts } from "@/data/posts";
 import usePreferences from "@/hooks/usePreferences";
 
 const Header = () => {
@@ -21,8 +20,8 @@ const Header = () => {
   const links = [
     { href: "/#work", label: t("Header.work") },
     { href: "/#experience", label: t("Header.experience") },
+    { href: "/posts", label: t("Header.posts") },
     { href: "/#contact", label: t("Header.contact") },
-    ...(posts.length > 0 ? [{ href: "/posts", label: t("Header.posts") }] : []),
   ];
 
   return (
