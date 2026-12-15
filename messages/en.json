@@ -1,54 +1,101 @@
 {
   "Common": {
-    "email": "Email",
-    "phone": "Phone",
-    "followMe": "Follow Me",
-    "downloadCV": "Download CV"
+    "name": "Narek Hovhannisyan",
+    "readCV": "Read my CV",
+    "downloadCV": "Download CV",
+    "opensNewTab": "opens in a new tab",
+    "copy": "Copy",
+    "copied": "Copied",
+    "close": "Close",
+    "skip": "Skip to content"
   },
   "Header": {
+    "work": "Work",
+    "experience": "Experience",
+    "contact": "Contact",
     "posts": "Posts",
-    "projects": "Projects",
-    "contact": "Contact"
+    "menu": "Open quick menu",
+    "theme": "Switch between light and dark",
+    "language": "Դիտել հայերեն"
   },
-  "WelcomePage": {
-    "title": "👋 About Me",
-    "sigmaTrackBadge": "🚀 Sigma Track - Live in Production",
-    "sigmaTrackSubline": "Subscription tracking app · sigmatrack.app",
-    "sigmaTrackVisit": "Visit →",
-    "content1": " Hi, I'm <strong>Narek Hovhannisyan</strong> 👨‍💻, a software developer from Yerevan, Armenia. I love creating software that is both powerful and easy to use 💡.",
-    "content2": "On the back end, I use .NET (C#) and Node.js to build reliable and efficient systems ⚙️. For the front end, I work with React, Vite, Next.js, and Vue.js to design user-friendly websites and apps 💻. I also develop mobile apps using Expo and React Native 📱, which allows me to make apps that work on both iOS and Android.",
-    "content3": "I enjoy solving problems 🧠 and learning new tools 🛠️ to improve my skills.",
-    "content4": "Feel free to check out my projects, connect with me, or download my CV to learn more! 📂"
+  "Hero": {
+    "lead": "I'm a software engineer in Yerevan. At EPAM I work on Westlaw, Thomson Reuters' legal research platform. On my own I built Sigma Track, a subscription tracker you can use today.",
+    "photoAlt": "Narek Hovhannisyan, smiling, in glasses and a dark polo shirt"
   },
-  "ContactPage": {
-    "title": "Get in Touch",
-    "contactTitle": "Contact Information",
-    "contactBottomTitle": "Alternatively, reach out through social media!",
-    "NewProjectInfo": {
-      "title": "Coming Soon!",
-      "content": "My new project is coming. I can't wait to share it with you!",
-      "buttonContent": "Soon"
-    }
+  "Playground": {
+    "editor": "Site settings as code",
+    "run": "Run",
+    "hint": "Click a highlighted value to change this site.",
+    "change": "Change {name}, now {value}",
+    "title": "Terminal",
+    "input": "Type a command",
+    "suggestions": "Commands to try",
+    "welcome": "Type a command, or pick one below.",
+    "unknown": "{command}: command not found. Try help.",
+    "helpList": "Commands you can run:",
+    "help": {
+      "whoami": "who I am",
+      "projects": "things I've built",
+      "experience": "where I've worked",
+      "skills": "what I work with",
+      "cv": "open my CV",
+      "contact": "how to reach me",
+      "theme": "light or dark",
+      "lang": "en or am",
+      "accent": "apricot, pomegranate or sevan",
+      "clear": "clear the screen"
+    },
+    "whoami": "Narek Hovhannisyan, software engineer at EPAM. Based in Yerevan, Armenia.",
+    "cv": "Opening my CV in a new tab. If nothing happens, use this link:",
+    "set": "{name} is now {value}.",
+    "options": "{name} can be: {values}",
+    "hire": "Permission granted. Write to me:",
+    "building": "Building...",
+    "ran": "Hello from Yerevan! App shipped."
   },
-  "ProjectsPage": {
-    "title": "My Projects",
-    "viewOnGithub": "View on Github"
+  "Work": {
+    "title": "Things I've built",
+    "visit": "Open sigmatrack.app",
+    "github": "View code on GitHub",
+    "screens": "Screens",
+    "enlarge": "Enlarge"
   },
-  "PostsPage": {
+  "Experience": {
+    "title": "Where I've worked",
+    "filterHint": "Pick a technology to see where I used it.",
+    "result": "{tech}: {roles, plural, =0 {no jobs} one {# job} other {# jobs}} and {projects, plural, =0 {no personal projects} one {# personal project} other {# personal projects}}",
+    "clear": "Show all",
+    "also": "I also work with"
+  },
+  "Background": {
+    "certificates": "Certificates",
+    "education": "Education",
+    "languages": "Languages",
+    "languagesValue": "English, Russian and Armenian, all at professional level or above",
+    "verify": "Verify on {issuer}",
+    "open": "Open certificate: {title}"
+  },
+  "Contact": {
+    "title": "Let's talk",
+    "lead": "Email is the best way to reach me.",
+    "time": "It's {time} in Yerevan right now.",
+    "phone": "Phone"
+  },
+  "Menu": {
+    "title": "Quick menu",
+    "placeholder": "Where to?",
+    "empty": "Nothing matches that.",
+    "home": "Back to top",
+    "copyEmail": "Copy my email",
+    "theme": "Switch theme",
+    "language": "Դիտել հայերեն"
+  },
+  "Posts": {
     "title": "Posts",
-    "noPostsFound": "No Posts Available for now"
-  },
-  "Settings": {
-    "title": "Settings",
-    "language": "Language",
-    "theme": "Theme",
-    "ThemeDropdown": {
-      "dark": "Dark",
-      "light": "Light",
-      "system": "System"
-    }
+    "empty": "Nothing published yet.",
+    "back": "Back to the home page"
   },
   "Footer": {
-    "content": "My website is open source. Click here to view the code."
+    "source": "View this site's source code"
   }
 }

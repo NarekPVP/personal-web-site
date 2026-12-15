@@ -7,6 +7,8 @@ type TSiteConfig = {
   phone: string
   address: string
   CVUrl: string
+  /** File name visitors get when they download the CV */
+  CVFileName: string
   socialMedia: {
     linkedIn: string
     telegram: string
@@ -19,12 +21,13 @@ type TSiteConfig = {
 export const siteConfig: TSiteConfig = {
   url: "https://narekhovhannisyan.com",
   githubRepoUrl: "https://github.com/NarekPVP/personal-web-site",
-  profilePictureUrl: "/avatar.jpeg",
+  profilePictureUrl: "/portrait.jpg",
   username: "NarekDev",
   email: "hnarek2005@gmail.com",
   phone: "+374 99 691 641",
   address: "Yerevan, Armenia",
   CVUrl: "/CV.pdf",
+  CVFileName: "Narek-Hovhannisyan-CV.pdf",
   socialMedia: {
     linkedIn: "https://www.linkedin.com/in/narek-hovhannisyan-dev",
     telegram: "https://t.me/NarekDev",

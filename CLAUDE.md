@@ -21,10 +21,10 @@ Personal portfolio website for Narek Hovhannisyan (full-stack developer, Yerevan
 |---|---|
 | `src/app/[locale]/` | Pages — all routes live under the locale segment |
 | `src/components/ui/` | shadcn/ui components (generated, avoid manual edits) |
-| `src/components/` | Feature components (welcome, project-card, settings-sheet, etc.) |
+| `src/components/` | Feature components (hero, playground, work, experience, quick-menu, etc.) |
 | `src/config/` | Central config: site info (`site.ts`), locales (`locale.ts`), nav icons (`navigation.tsx`) |
-| `src/data/` | Static content: `projects.ts` (typed `TProject[]`), `posts.ts` (currently empty) |
-| `src/layouts/` | `header.tsx` (fixed top), `footer.tsx` (fixed bottom) |
+| `src/data/` | Static content: `projects.ts`, `experience.ts`, `posts.ts` (currently empty) |
+| `src/layouts/` | `header.tsx` (sticky), `footer.tsx` |
 | `src/i18n/` | next-intl wiring: `routing.ts` and `request.ts` |
 | `messages/` | Translation JSON files — `en.json` and `am.json` |
 

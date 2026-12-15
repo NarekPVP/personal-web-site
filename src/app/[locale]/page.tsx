@@ -1,11 +1,17 @@
-import Welcome from "@/components/welcome";
+import Background from "@/components/background";
+import Contact from "@/components/contact";
+import Experience from "@/components/experience";
+import Hero from "@/components/hero";
+import Work from "@/components/work";
 
-const Page = () => {
-  return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-800 dark:text-white pt-24 flex flex-col items-center pb-12">
-      <Welcome />
-    </div>
-  );
-};
+const Page = () => (
+  <>
+    <Hero />
+    <Work />
+    <Experience />
+    <Background />
+    <Contact />
+  </>
+);
 
 export default Page;

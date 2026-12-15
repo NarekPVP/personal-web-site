@@ -1,64 +1,61 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Familjen_Grotesk, JetBrains_Mono, Noto_Sans_Armenian } from "next/font/google";
+import { NextIntlClientProvider, useTranslations } from "next-intl";
+import { getMessages } from "next-intl/server";
 import { ThemeProvider } from "@/components/theme-provider";
-import "../../css/globals.css";
 import Header from "@/layouts/header";
 import Footer from "@/layouts/footer";
+import { HTML_LANG, type Locale } from "@/config/locale";
 import { siteConfig } from "@/config/site";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import "../../css/globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+// adjustFontFallback is off so Armenian text reaches the Armenian font instead
+// of the Arial-based fallback next/font would insert before it.
+const latin = Familjen_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-latin",
+  adjustFontFallback: false,
+});
+const armenian = Noto_Sans_Armenian({ subsets: ["armenian"], variable: "--font-armenian" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", adjustFontFallback: false });
+
+const title = "Narek Hovhannisyan - Full-Stack Software Engineer";
+const description =
+  "Software engineer in Yerevan, Armenia, working with .NET, Node.js, React and React Native. See my projects, experience and CV.";
 
 export const metadata: Metadata = {
-  title: "Narek Hovhannisyan - Full-Stack Developer",
-  description:
-    "Narek Hovhannisyan is a full-stack developer specializing in ASP.NET Web API, React, React Native, and Next.js. Discover projects, blog posts, and tutorials.",
-  keywords: [
-    "Narek Hovhannisyan",
-    "Full-Stack Developer",
-    "ASP.NET Web API",
-    "React",
-    "Next.js",
-    "React Native",
-    "Software Engineer",
-    "Backend Developer",
-    "Frontend Developer",
-  ],
-  robots: "index, follow",
+  metadataBase: new URL(siteConfig.url),
+  title,
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
-    title: "Narek Hovhannisyan - Full-Stack Developer",
-    description:
-      "Explore Narek Hovhannisyan's portfolio as a full-stack software engineer specializing in ASP.NET Web API, React, and Next.js.",
-    images: [
-      {
-        url: siteConfig.profilePictureUrl,
-        width: 1200,
-        height: 630,
-        alt: "Narek Hovhannisyan - Full-Stack Developer",
-      },
-    ],
+    url: "/",
+    title,
+    description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Narek Hovhannisyan" }],
   },
   twitter: {
     card: "summary_large_image",
-    site: "@NarekH",
-    creator: "@NarekH",
-    title: "Narek Hovhannisyan - Full-Stack Developer",
-    description:
-      "Full-stack developer specializing in ASP.NET Web API, React, Next.js, and React Native.",
-    images: [
-      {
-        url: siteConfig.profilePictureUrl,
-        alt: "Narek Hovhannisyan - Full-Stack Developer",
-      },
-    ],
+    creator: "@hnarek2005",
+    title,
+    description,
+    images: ["/og.png"],
   },
-  icons: {
-    icon: '/favicon.ico'
-  }
+  icons: { icon: "/favicon.ico" },
+};
+
+const SkipLink = () => {
+  const t = useTranslations("Common");
+  return (
+    <a
+      href="#main"
+      className="btn btn-solid fixed left-4 top-3 z-[60] -translate-y-20 focus:translate-y-0"
+    >
+      {t("skip")}
+    </a>
+  );
 };
 
 export default async function RootLayout({
@@ -66,39 +63,24 @@ export default async function RootLayout({
   params: { locale },
 }: Readonly<{
   children: React.ReactNode;
-  params: { locale: string };
+  params: { locale: Locale };
 }>) {
   const messages = await getMessages();
 
   return (
-    <html lang="en">
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        {/* LinkedIn specific meta tags */}
-        <meta
-          property="og:title"
-          content="Narek Hovhannisyan - Full-Stack Developer"
-        />
-        <meta
-          property="og:description"
-          content="Full-stack developer specializing in ASP.NET Web API, React, Next.js, and React Native."
-        />
-        <meta property="og:image" content={siteConfig.profilePictureUrl} />
-        <meta property="og:url" content={siteConfig.profilePictureUrl} />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="en_US" />
-        <meta name="linkedin:site" content={siteConfig.socialMedia.linkedIn} />
-      </head>
-      <body className={`${inter.className} flex flex-col min-h-screen`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          // disableTransitionOnChange
-        >
+    <html
+      lang={HTML_LANG[locale]}
+      className={`${latin.variable} ${armenian.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="flex min-h-screen flex-col">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider messages={messages}>
+            <SkipLink />
             <Header />
-            <main className="grow">{children}</main>
+            <main id="main" className="grow">
+              {children}
+            </main>
             <Footer />
           </NextIntlClientProvider>
         </ThemeProvider>

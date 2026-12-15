@@ -2,19 +2,15 @@
 
 ## i18n — Two-Layer Localisation
 
-All UI strings use next-intl `useTranslations()` keyed against `messages/en.json` and `messages/am.json`. Project-specific content (titles, descriptions) is handled differently: `TProject` in `src/data/projects.ts:3-15` carries parallel `contentEN`/`contentAM` and `headerLineEN`/`headerLineAM` fields. Components choose the right field at render time via `useCurrentLangCode()` (`src/hooks/useCurrentLangCode.ts`).
+UI strings use next-intl `useTranslations()` keyed against `messages/en.json` and `messages/am.json`. Content in `src/data/` uses `Localized` fields (`{ en, am }`, defined in `src/config/locale.ts`), read with `field[useLocale()]`.
 
-**Never put project/post content in the messages JSON** — that's only for UI chrome strings.
+**Never put project/role/post content in the messages JSON**: that's only for UI strings.
+
+Armenian copy uses the formal "you". The `am` locale maps to `lang="hy"` through `HTML_LANG`.
 
 ## Locale Detection via Cookie (no URL prefix)
 
-The middleware (`src/middleware.ts`) sets `localePrefix: "never"`, so locale is invisible in the URL. The active locale is stored in the `NEXT_LOCALE` cookie, written by `LanguageToggle` (`src/components/language-toggle.tsx:21`):
-
-```
-document.cookie = `NEXT_LOCALE=<locale>; path=/; max-age=31536000; SameSite=Lax`;
-```
-
-`useCurrentLangCode()` reads this cookie via `getCookie("NEXT_LOCALE")` (`src/utils/getCookie.ts`). This is a client-side-only utility — it references `document.cookie`.
+The middleware (`src/middleware.ts`) sets `localePrefix: "never"`, so locale is invisible in the URL. The active locale is stored in the `NEXT_LOCALE` cookie, written by `usePreferences()` (`src/hooks/usePreferences.ts`), which the header and quick menu share for language and theme switching. Read the locale with next-intl's `useLocale()`, never from the cookie.
 
 ## Centralised Site Config
 
@@ -22,16 +18,19 @@ All personal data (URLs, email, phone, social links, avatar path, CV path) lives
 
 ## Static Data Layer
 
-Content is plain TypeScript arrays, not a CMS or database:
+Content is plain TypeScript, not a CMS or database:
 
-- Projects: `src/data/projects.ts` — `TProject[]`
-- Posts: `src/data/posts.ts` — currently `[]`
+- Projects: `src/data/projects.ts`
+- Roles, filterable tech, certificates, education: `src/data/experience.ts`
+- Posts: `src/data/posts.ts` (the header link appears once there is an entry)
 
-To add a project, append to the `projects` array following the `TProject` type. Images go in `public/<slug>/` and are referenced by path.
+Project images go in `public/<slug>/`. Tech names must match exactly between roles, projects and `filterTech`, because the experience filter compares strings.
 
-## Fixed Header / Footer Layout Constraint
+The CV is `public/CV.pdf`, printed from `docs/cv/cv.html`.
 
-Both `Header` (`src/layouts/header.tsx:23`) and `Footer` (`src/layouts/footer.tsx:11`) use `fixed` positioning. Page content components must include top padding (typically `pt-24` or `pt-36`) and bottom padding (`pb-12` or `pb-36`) to avoid being obscured. See `src/app/[locale]/page.tsx:5` and `src/app/[locale]/projects/page.tsx:10` for examples.
+## Page Structure
+
+The site is one page (`src/app/[locale]/page.tsx`) with `#work`, `#experience` and `#contact` sections, plus `/posts`. Old `/projects` and `/contact` URLs redirect in `next.config.mjs`. The header is sticky and the footer is in normal flow, so pages need no compensating padding. Use the `.shell` class for page width.
 
 ## shadcn/ui + `cn()` Convention
 
@@ -42,7 +41,12 @@ All shadcn components live in `src/components/ui/`. The `cn()` helper (`src/lib/
 Pages and layouts default to React Server Components. Components are marked `"use client"` when they need hooks or browser APIs:
 
 - `useTranslations()` from next-intl can be used in both server and client contexts.
-- `useCurrentLangCode()` calls `document.cookie` — always client-only.
 - `useTheme()` (next-themes) — client-only.
 
 The layout (`src/app/[locale]/layout.tsx`) fetches messages server-side via `getMessages()` and passes them down through `NextIntlClientProvider`.
+
+## Hero Playground
+
+`src/components/playground.tsx` pairs a code editor (`code-editor.tsx`) with a terminal (`terminal.tsx`). Values in `site.config.ts` inside the editor change the real theme, language and accent through `usePreferences()`. Terminal commands live in the `run` function and read from `src/data/`, so new projects and roles show up there automatically. Highlighting comes from `src/lib/highlight.ts`, a small tokenizer for our own snippets.
+
+Accent colours are CSS variables (`--brand`, `--brand-ink`) switched by `data-accent` on `<html>`. Use the `brand` Tailwind colour, not a fixed hue.

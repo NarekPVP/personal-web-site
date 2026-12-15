@@ -4,13 +4,12 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-    ],
+  // These used to be separate pages; keep old links working.
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/#work", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
+    ];
   },
 };
 
